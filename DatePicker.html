@@ -1,0 +1,446 @@
+<!--
+ 
+ 
+ -->
+ 
+ 
+ <!DOCTYPE html>
+ <html lang="bn">
+ <head>
+ <meta charset="utf-8">
+ <title>Date Picker Software</title>
+ <style>
+ body {
+ background: white;
+ margin: 0;
+ padding: 0;
+ font-family: Arial, sans-serif;
+ }
+ 
+ /*------------------ Header & Menu -------------------*/
+ .Header_Part {
+ position: fixed; 
+ top: 0; 
+ left: 0; 
+ width: 100%; 
+ height: 55px;
+ background: whitesmoke; 
+ z-index: 1000;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 0 10px;
+ 
+ }
+ 
+ /* বার মেনু */
+ .MenuSet { 
+ cursor: pointer;
+ display: flex;
+ flex-direction: column;
+ }
+ .Menu_Bar { 
+ width: 35px; 
+ height: 5px; 
+ background: black; 
+ margin: 3px 0; 
+ border-radius: 2px;
+ }
+ 
+ /* বাম স্লাইড মেনু */
+ .Menu_Slider {
+ height: 100%;
+ width: 350px;
+ position: fixed; 
+ top: 55px; 
+ left: -160px;
+ width: 150px; 
+ background: lavender; 
+ transition: left 0.3s ease;
+ z-index: 1001;
+ border-radius: 0 5px 5px 0;
+ box-shadow: none;
+ }
+ .Menu_Slider.open { left: 0; }
+ .Menu_Slider ul { list-style: none; padding: 10px 0; margin: 0; }
+ .Menu_Slider ul li { 
+ padding: 10px 0; 
+ color: black; 
+ text-align: center; 
+ cursor: pointer;
+ }
+ 
+ /* সার্কেল মেনু */
+ .Circle_MenuSet { 
+ cursor: pointer; 
+ display: flex; 
+ flex-direction: column; 
+ justify-content: center;
+ align-items: center;
+ width: 35px;
+ height: 35px;
+ border-radius: 50%;
+ padding-right: 10px;
+
+ }
+ .Circle_Bar { 
+ width: 7px; 
+ height: 7px; 
+ background: black; 
+ border-radius: 50%; 
+ margin: 2px 5px; 
+ margin-top: 3px;
+ }
+ 
+ /* ডান সার্কেল স্লাইড মেনু */
+ .Circle_Slider {
+ position: fixed; 
+ top: 55px; 
+ right: -160px;
+ width: 150px; 
+ background: lavender;
+ color: black; 
+ transition: right 0.3s ease;
+ z-index: 1001;
+ border-radius: 5px 0 0 5px;
+ box-shadow: none;
+ 
+ }
+ .Circle_Slider.open { right: 0; }
+ .Circle_Slider ul { list-style: none; padding: 10px 0; margin: 0; }
+ .Circle_Slider ul li { 
+ padding: 10px 0; 
+ text-align: center; 
+ }
+ .Circle_Slider ul li a {
+ color: black;
+ text-decoration: none;
+ }
+ 
+ /*----Nav Code Start------*/
+ :root{--accent:#0ea5a4;--bg:#f7fafc;--card:#ffffff;--muted:#6b7280}
+ body{font-family:Inter, system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;margin:0;background:var(--bg);color:#0f172a}
+ header{background:var(--card);padding:14px 24px;box-shadow:0 2px 6px rgba(2,6,23,0.06);position:sticky;top:0;z-index:50}
+ nav{display:flex;gap:18px;justify-content:center}
+ nav button{padding:8px 16px;border-radius:8px;border:none;background:transparent;color:#0f172a;font-weight:600;cursor:pointer}
+ nav button:hover{background:var(--accent);color:white}
+ 
+ .container{max-width:1000px;margin:40px auto;padding:24px}
+ .card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);overflow:hidden;padding:32px}
+ .card{
+  display: none;
+ }
+ section{display:none}
+ section.active{display:block}
+ h1{margin:0 0 12px;font-size:28px}
+ p{margin-bottom:16px;line-height:1.6}
+ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ form .full{grid-column:1/-1}
+ label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+ input,textarea{width:100%;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:15px}
+ textarea{min-height:120px;resize:vertical}
+ .actions{display:flex;gap:10px;align-items:center}
+ button.submit{background:var(--accent);border:0;color:white;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+ button.submit:active{transform:translateY(1px)}
+ button.secondary{background:transparent;border:1px solid #e6e9ef;color:#334155}
+ .success{padding:12px;border-radius:8px;background:#ecfdf5;color:#065f46;border:1px solid #bbf7d0;margin-top:12px;display:none}
+ /*----Nav Code End------*/
+ 
+ 
+ /*----- Main Card ------*/
+ .main_card {
+ width: 96%;
+ border: 1px solid grey;
+ background: whitesmoke;
+ margin-top: 80px; 
+ margin-left: 2%;
+ border-radius: 5px;
+ padding-bottom: 20px;
+ 
+ }
+ 
+ .show_table {
+ height: auto;
+ width: 300px;
+ background: white;
+ border: 1px solid grey;
+ font-size: 16px;
+ margin: 20px auto;
+ padding: 10px;
+ font-weight: bold;
+ border-radius: 5px;
+ line-height: 35px;
+ 
+ }
+ 
+ .input_table {
+  height: auto;
+  margin: 30px auto;
+  text-align: center;
+  
+ }
+ 
+ .Heading_2{ color: purple; }
+ .P { font-weight: lighter; color: black; margin: 5px 0; }
+ .Span { font-weight: bold; color: gold; }
+ input[type="date"] { font-size: 16px; padding: 3px; }
+ button { font-size: 14px; padding: 5px 10px; cursor: pointer; }
+ 
+ </style>
+ </head>
+ <body>
+ 
+ <header>
+ <div class="Header_Part">
+ <!-- বার মেনু -->
+ <div class="MenuSet">
+ <div class="Menu_Bar"></div>
+ <div class="Menu_Bar"></div>
+ <div class="Menu_Bar"></div>
+ </div>
+ <!-- সার্কেল মেনু -->
+ <div class="Circle_MenuSet">
+ <div class="Circle_Bar"></div>
+ <div class="Circle_Bar"></div>
+ <div class="Circle_Bar"></div>
+ </div>
+ </div>
+ 
+ <!-- বাম স্লাইড মেনু -->
+ <div class="Menu_Slider">
+ <ul>
+ <li>Green</li>
+ <li>Red</li>
+ <li>Purple</li>
+ </ul>
+ </div>
+ 
+ <!-- ডান স্লাইড মেনু -->
+ <div class="Circle_Slider">
+ <nav>
+ <ul>
+ <li><button data-target="about">About</button></li>
+ <li><button data-target="contact">Contact</button></li>
+ <li><button data-target="author">Author</button></li>
+ </ul>
+ </nav>
+ </div>
+ </header>
+ 
+ <div class="main_card">
+ <table class="show_table">
+ <caption><h2 class="Heading_2">Date Picker</h2></caption>
+ <tr>
+ <td>
+ <p class="P">English Date : <span id="show_english" class="Span"></span></p>
+ <p class="P">Arabic (Hijri) Date : <span id="show_arabic" class="Span"></span></p>
+ <p class="P">Bangla Date : <span id="show_bangla" class="Span"></span></p>
+ <p class="P">Hindi Date : <span id="show_hindi" class="Span"></span></p>
+ <p class="P">Urdu Date : <span id="show_urdu" class="Span"></span></p>
+ <p class="P">Farsi Date : <span id="show_farsi" class="Span"></span></p>
+ </td>
+ </tr>
+ </table>
+ 
+ <table class="input_table">
+ <tr><th>English Date</th></tr>
+ <tr>
+ <td><input type="date" id="user_date" onfocus="clearFields()"></td>
+ <td><button type="button" onclick="displayDates()">Press Date</button></td>
+ </tr>
+ </table>
+ </div>
+ 
+ 
+ <!--Nav Code Start-->
+ <div class="container">
+ <div class="card">
+ <!-- About Section -->
+ <section id="about" class="active">
+ <h1>About</h1>
+ <p>এই প্রোজেক্টটি একটি সিঙ্গেল-পেজ ওয়েবসাইট যেখানে About, Contact এবং Author সেকশন একই পেজে রাখা হয়েছে।</p>
+ <p>এখানে আপনি যেকোনো তথ্য বা পরিচিতি লিখে রাখতে পারবেন।</p>
+ </section>
+ 
+ <!-- Contact Section -->
+ <section id="contact">
+ <h1>Contact</h1>
+ <p>আপনার প্রশ্ন, মতামত বা প্রস্তাব পাঠান — আমরা ২৪-৪৮ ঘণ্টার মধ্যে ফিরে আসব।</p>
+ 
+ <form id="contactForm" novalidate>
+ <div>
+ <label for="name">নাম</label>
+ <input id="name" name="name" type="text" placeholder="আপনার নাম" required>
+ </div>
+ <div>
+ <label for="email">ইমেইল</label>
+ <input id="email" name="email" type="email" placeholder="example@mail.com" required>
+ </div>
+ <div class="full">
+ <label for="subject">বিষয়</label>
+ <input id="subject" name="subject" type="text" placeholder="বিষয় লিখুন" required>
+ </div>
+ <div class="full">
+ <label for="message">বার্তা</label>
+ <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+ </div>
+ 
+ <div class="full actions">
+ <button type="submit" class="submit">পাঠিয়ে দিন</button>
+ <button type="button" class="secondary" id="clearBtn">পরিষ্কার</button>
+ <div id="formMsg" class="success" role="status">আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে। ধন্যবাদ!</div>
+ </div>
+ </form>
+ </section>
+ 
+ <!-- Author Section -->
+ <section id="author">
+ <h1>Author</h1>
+ <p>লেখক: হাবিবুর রহমান হাবিব</p>
+ <p>একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার। HTML, CSS, JavaScript এবং আধুনিক ওয়েব টেকনোলজিতে অভিজ্ঞ।</p>
+ </section>
+ </div>
+ </div>
+ 
+ 
+ 
+ <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.min.js"></script>
+ <script>
+ // বাংলা সংখ্যা রূপান্তর
+ function toBanglaNumber(num) {
+ const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+ return num.toString().split('').map(c => (c >= '0' && c <= '9') ? bn[c] : c).join('');
+ }
+ // বাংলা বর্ষপঞ্জি
+ const banglaMonths = [
+ 'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র',
+ 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ',
+ 'ফাল্গুন', 'চৈত্র'
+ ];
+ function toBanglaDate(gYear, gMonth, gDay) {
+ let banglaYear = gYear - 593;
+ const newYearDate = new Date(gYear, 3, 14);
+ const thisDate = new Date(gYear, gMonth - 1, gDay);
+ let diff = thisDate - newYearDate;
+ if (diff < 0) {
+ banglaYear = gYear - 594;
+ const prevNewYear = new Date(gYear - 1, 3, 14);
+ diff = thisDate - prevNewYear;
+ }
+ const msPerDay = 1000 * 60 * 60 * 24;
+ let dayCount = Math.floor(diff / msPerDay);
+ const monthLengths = [31,31,31,31,31,30,30,30,30,30,30,30];
+ let monthIndex = 0;
+ while (monthIndex < 12 && dayCount >= monthLengths[monthIndex]) {
+ dayCount -= monthLengths[monthIndex];
+ monthIndex++;
+ }
+ return {
+ year: toBanglaNumber(banglaYear),
+ month: banglaMonths[monthIndex] || '',
+ day: toBanglaNumber(dayCount+1)
+ };
+ }
+ function clearFields() {
+ ['show_english','show_arabic','show_bangla','show_hindi','show_urdu','show_farsi']
+ .forEach(id => document.getElementById(id).innerText = '');
+ }
+ function displayDates() {
+ const dateInput = document.getElementById('user_date').value;
+ if (!dateInput) { alert("English date দিন"); return; }
+ const [y,m,d] = dateInput.split('-').map(Number);
+ const dateObj = new Date(y, m-1, d);
+ 
+ document.getElementById('show_english').innerText =
+ dateObj.toLocaleDateString('en-US',{ year:'numeric', month:'long', day:'numeric' });
+ 
+ try {
+ document.getElementById('show_arabic').innerText =
+ new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dateObj);
+ } catch { document.getElementById('show_arabic').innerText="নেটিভ সাপোর্ট নেই"; }
+ 
+ const bangla = toBanglaDate(y,m,d);
+ document.getElementById('show_bangla').innerText = `${bangla.day} ${bangla.month} ${bangla.year}`;
+ 
+ try {
+ document.getElementById('show_hindi').innerText =
+ new Intl.DateTimeFormat('hi-IN',{year:'numeric',month:'long',day:'numeric'}).format(dateObj);
+ } catch { document.getElementById('show_hindi').innerText = `${d}-${m}-${y}`; }
+ 
+ try {
+ document.getElementById('show_urdu').innerText =
+ new Intl.DateTimeFormat('ur',{year:'numeric',month:'long',day:'numeric'}).format(dateObj);
+ } catch { document.getElementById('show_urdu').innerText = `${d}-${m}-${y}`; }
+ 
+ try {
+ document.getElementById('show_farsi').innerText =
+ new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(dateObj);
+ } catch { document.getElementById('show_farsi').innerText = `${d}-${m}-${y}`; }
+ }
+ /*------Menu Design-------*/
+ // মেনু toggle
+ const menuBtn = document.querySelector('.MenuSet');
+ const menuPanel = document.querySelector('.Menu_Slider');
+ const circleBtn = document.querySelector('.Circle_MenuSet');
+ const circlePanel = document.querySelector('.Circle_Slider');
+ 
+ menuBtn.addEventListener('click', e => {
+ e.stopPropagation();
+ menuPanel.classList.toggle('open');
+ circlePanel.classList.remove('open');
+ });
+ circleBtn.addEventListener('click', e => {
+ e.stopPropagation();
+ circlePanel.classList.toggle('open');
+ menuPanel.classList.remove('open');
+ });
+ document.addEventListener('click', e => {
+ if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target)) menuPanel.classList.remove('open');
+ if (!circlePanel.contains(e.target) && !circleBtn.contains(e.target)) circlePanel.classList.remove('open');
+ });
+ 
+ /*------Nav Design------*/
+  // Section switcher
+  const buttons = document.querySelectorAll('nav button');
+  const sections = document.querySelectorAll('section');
+  const showCard = document.querySelector('.card');
+  const mainCard = document.querySelector('.main_card');
+  
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      sections.forEach(sec => sec.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+      showCard.style.display="block";
+      mainCard.style.display="none";
+      
+    });
+  });
+  
+  // Contact form
+  const form = document.getElementById('contactForm');
+  const msgBox = document.getElementById('formMsg');
+  const clearBtn = document.getElementById('clearBtn');
+  
+  if(form){
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        alert('নাম, ইমেইল এবং বার্তা প্রয়োজন।');
+        return;
+      }
+      msgBox.style.display = 'block';
+      setTimeout(()=> msgBox.style.display='none', 7000);
+      form.reset();
+    });
+    //clearBtn.addEventListener('click', ()=> form.reset());
+  }
+  
+  
+ </script>
+ </body>
+ </html>
+ 
